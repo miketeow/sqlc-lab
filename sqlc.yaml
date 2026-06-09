@@ -1,0 +1,23 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "db/schema/"
+    queries: "db/queries/"
+    gen:
+      go:
+        package: "store"
+        out: "internal/store"
+        sql_package: "pgx/v5"
+        overrides:
+          - db_type: "pg_catalog.timestamptz"
+            nullable: false
+            go_type: { import: "time", type: "Time" }
+          - db_type: "pg_catalog.timestamptz"
+            nullable: true
+            go_type: { import: "time", type: "Time", pointer: true }
+          - db_type: "timestamptz"
+            nullable: false
+            go_type: { import: "time", type: "Time" }
+          - db_type: "timestamptz"
+            nullable: true
+            go_type: { import: "time", type: "Time", pointer: true }
